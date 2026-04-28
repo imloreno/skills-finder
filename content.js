@@ -1,7 +1,8 @@
 const CARD_SELECTOR = ".job-card-container--clickable";
-const LOCATION_PATTERN = /Brazil\s*\(Remote\)/i;
 const HIDE_ATTRIBUTE = "data-linkedin-card-hider-hidden";
 const STYLE_ID = "linkedin-card-hider-style";
+const { filterPatterns: FILTER_PATTERNS = [], blacklist = [] } =
+   globalThis.LinkedInCardHiderConstants || {};
 
 let observedMain = null;
 let mainObserver = null;
@@ -32,6 +33,20 @@ function getTargetListItem(card) {
    return listItem;
 }
 
+function matchesAnyPattern(text, patterns) {
+   return patterns.some((pattern) => {
+      if (pattern instanceof RegExp) {
+         return pattern.test(text);
+      }
+
+      if (typeof pattern === "string") {
+         return text.includes(pattern);
+      }
+
+      return false;
+   });
+}
+
 function updateHiddenCards(root) {
    const processedItems = new Set();
 
@@ -51,9 +66,10 @@ function updateHiddenCards(root) {
       ).map((item) => normalizeText(item.textContent));
 
       const fallbackText = normalizeText(listItem.textContent);
+      const combinedPatterns = [...FILTER_PATTERNS, ...blacklist];
       const shouldHide =
-         metadataTexts.some((text) => LOCATION_PATTERN.test(text)) ||
-         LOCATION_PATTERN.test(fallbackText);
+         metadataTexts.some((text) => matchesAnyPattern(text, combinedPatterns)) ||
+         matchesAnyPattern(fallbackText, combinedPatterns);
 
       if (shouldHide) {
          listItem.setAttribute(HIDE_ATTRIBUTE, "true");

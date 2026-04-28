@@ -11,6 +11,7 @@
       ],
       "js": [
         "keyword-patterns.js",
+        "card-filter-constants.js",
         "content.js",
         "paragraph-highlighter.js"
       ],
