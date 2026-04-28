@@ -1,13 +1,14 @@
 # LinkedIn Brazil Remote Card Hider
 
-Chrome extension that watches LinkedIn's `main` area and hides job cards whose target `li` contains the text `Brazil (Remote)`.
+Chrome extension that watches LinkedIn and both hides matching job cards and highlights configured keywords inside paragraph content.
 
 ## What it does
 
-- runs on `https://www.linkedin.com/*`
+- runs only on `https://linkedin.com/*` and `https://www.linkedin.com/*`
 - watches the current `main` element for DOM updates
 - hides the `li` reached from `.job-card-container--clickable.parentElement.parentElement`
 - only hides cards whose text includes `Brazil (Remote)`
+- watches `main#main` paragraph content and highlights positive, negative, orange, and purple keyword matches with the CSS Custom Highlight API
 
 ## Load it in Chrome
 

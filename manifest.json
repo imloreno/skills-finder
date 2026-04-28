@@ -2,14 +2,17 @@
   "manifest_version": 3,
   "name": "LinkedIn Brazil Remote Card Hider",
   "version": "1.0.0",
-  "description": "Hides LinkedIn job cards that mention Brazil (Remote).",
+  "description": "Hides Brazil (Remote) job cards and highlights configured keywords on LinkedIn.",
   "content_scripts": [
     {
       "matches": [
+        "https://linkedin.com/*",
         "https://www.linkedin.com/*"
       ],
       "js": [
-        "content.js"
+        "keyword-patterns.js",
+        "content.js",
+        "paragraph-highlighter.js"
       ],
       "run_at": "document_idle"
     }
