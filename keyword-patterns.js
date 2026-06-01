@@ -77,12 +77,20 @@
       "Tailwind",
       "LATAM",
       "Timezone",
+      "GraphQL",
       "English",
       "B2",
       "Spanish",
       "Certifications",
       "Senior",
       "Self-taught",
+      "Radix UI",
+      "TanStack Query",
+      "Zustand",
+      "Framer Motion",
+      "Recharts",
+      "Lucide",
+      "NextJs",
    ]);
 
    const NEGATIVE_WORD_PATTERNS = buildKeywordPatterns([
@@ -90,6 +98,7 @@
       "assure",
       "Azure",
       "Kubernetes",
+      "Wordpress",
       "vue",
       "rust",
       "swift",
@@ -100,6 +109,7 @@
       "Technical Lead",
       "Team Lead",
       "Golang",
+      "IONIC",
       ".net",
       "PHP",
       "Kotlin",
@@ -110,6 +120,17 @@
       "flutter",
       "dart",
       "magento",
+      "Firebase Cloud Functions v2",
+      "Firebase Auth",
+      "Cloud Firestore",
+      "Cloud Storage",
+      "Cloud Run",
+      "Cloud Tasks",
+      "Cloud Scheduler",
+      "Google Cloud Secret Manager",
+      "Google",
+      "Webflow",
+      "Shopify",
    ]);
 
    const ORANGE_WORD_PATTERNS = buildKeywordPatterns([
@@ -123,6 +144,7 @@
       "exclusiva",
       "excluyente",
       "Bachelor",
+      "Express",
    ]);
 
    const PURPLE_WORD_PATTERNS = buildKeywordPatterns([
@@ -141,6 +163,7 @@
       "Claude",
       "Opencode",
       "Cursor",
+      "Codex",
    ]);
 
    globalThis.LinkedInKeywordHighlighterPatterns = Object.freeze({
