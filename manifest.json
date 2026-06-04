@@ -1,32 +1,33 @@
 {
-  "manifest_version": 3,
-  "name": "LinkedIn Brazil Remote Card Hider",
-  "version": "1.0.0",
-  "description": "Hides Brazil (Remote) job cards and highlights configured keywords on LinkedIn.",
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "assets/*.svg"
-      ],
-      "matches": [
-        "https://linkedin.com/*",
-        "https://www.linkedin.com/*"
-      ]
-    }
-  ],
-  "content_scripts": [
-    {
-      "matches": [
-        "https://linkedin.com/*",
-        "https://www.linkedin.com/*"
-      ],
-      "js": [
-        "keyword-patterns.js",
-        "card-filter-constants.js",
-        "content.js",
-        "paragraph-highlighter.js"
-      ],
-      "run_at": "document_idle"
-    }
-  ]
+   "manifest_version": 3,
+   "name": "Job Board Filters",
+   "version": "1.0.0",
+   "description": "Filters supported job boards and highlights configured keywords.",
+   "web_accessible_resources": [
+      {
+         "resources": ["assets/*.svg"],
+         "matches": [
+            "https://www.linkedin.com/*",
+            "https://www.getonbrd.com/*"
+         ]
+      }
+   ],
+   "content_scripts": [
+      {
+         "matches": [
+            "https://www.linkedin.com/jobs/*",
+            "https://www.getonbrd.com/jobs/*"
+         ],
+         "js": [
+            "site-registry.js",
+            "keyword-patterns.js",
+            "card-filter-constants.js",
+            "shared/highlighter-core.js",
+            "pages/linkedin-jobs.js",
+            "pages/getonbrd-jobs.js",
+            "page-bootstrap.js"
+         ],
+         "run_at": "document_idle"
+      }
+   ]
 }

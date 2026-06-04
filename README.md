@@ -1,14 +1,14 @@
-# LinkedIn Brazil Remote Card Hider
+# Job Board Filters
 
-Chrome extension that watches LinkedIn and both hides matching job cards and highlights configured keywords inside paragraph content.
+Chrome extension that enables site-specific job filtering and keyword highlighting on supported job boards.
 
 ## What it does
 
-- runs only on `https://linkedin.com/*` and `https://www.linkedin.com/*`
-- watches the current `main` element for DOM updates
-- hides the `li` reached from `.job-card-container--clickable.parentElement.parentElement`
-- only hides cards whose text includes `Brazil (Remote)`
-- watches `main#main` paragraph content and highlights positive, negative, orange, and purple keyword matches with the CSS Custom Highlight API
+- runs only on the allowlisted sites in `site-registry.js`
+- uses a dedicated page module per supported site
+- on `https://www.linkedin.com/jobs/*`, watches the current `main` element, hides matching cards, and adds configured indicator icons
+- on `https://www.getonbrd.com/jobs/*`, scans `.main-container` and applies keyword highlights only
+- keeps positive, negative, orange, and purple keyword highlights in sync with light and dark themes
 
 ## Load it in Chrome
 

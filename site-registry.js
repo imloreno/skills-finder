@@ -1,0 +1,49 @@
+(() => {
+  const pages = Object.freeze([
+    Object.freeze({
+      id: "linkedin-jobs",
+      matches: Object.freeze(["https://www.linkedin.com/jobs/*"]),
+      highlightRootSelector: "main#main",
+      highlightTextSelector: "p",
+      cardRootSelector: "main",
+    }),
+    Object.freeze({
+      id: "getonbrd-jobs",
+      matches: Object.freeze(["https://www.getonbrd.com/jobs/*"]),
+      highlightRootSelector: ".main-container",
+      highlightTextSelector: "p, span, li, div",
+    }),
+  ]);
+
+  const patternCache = new Map();
+
+  function getPatternRegex(pattern) {
+    if (patternCache.has(pattern)) {
+      return patternCache.get(pattern);
+    }
+
+    const regex = new RegExp(
+      `^${pattern.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*")}$`,
+    );
+
+    patternCache.set(pattern, regex);
+
+    return regex;
+  }
+
+  function matchesUrl(url, pattern) {
+    return getPatternRegex(pattern).test(url);
+  }
+
+  function getMatchingPage(url) {
+    return pages.find((page) => page.matches.some((pattern) => matchesUrl(url, pattern))) || null;
+  }
+
+  globalThis.JobPageModules = globalThis.JobPageModules || {};
+  globalThis.JobSiteRegistry = Object.freeze({
+    pages,
+    allowedPatterns: Object.freeze(pages.flatMap((page) => page.matches)),
+    matchesUrl,
+    getMatchingPage,
+  });
+})();
