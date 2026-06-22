@@ -104,8 +104,14 @@
     }
   }
 
-  function createHighlighter({ rootSelector, paragraphSelector = "p" }) {
+  function createHighlighter({
+    rootSelector,
+    paragraphSelector = "p",
+    themeMode = "auto",
+  }) {
     const darkThemeMedia = globalThis.matchMedia?.("(prefers-color-scheme: dark)") || null;
+    const resolvedThemeMode =
+      themeMode === "light" || themeMode === "dark" ? themeMode : "auto";
 
     let observedRoot = null;
     let rootObserver = null;
@@ -116,6 +122,14 @@
     let started = false;
 
     function isDarkThemeActive() {
+      if (resolvedThemeMode === "light") {
+        return false;
+      }
+
+      if (resolvedThemeMode === "dark") {
+        return true;
+      }
+
       const themeElements = [document.documentElement, document.body].filter(Boolean);
 
       for (const element of themeElements) {
@@ -195,6 +209,10 @@
     }
 
     function observeThemeChanges() {
+      if (resolvedThemeMode !== "auto") {
+        return;
+      }
+
       if (themeObserver) {
         return;
       }

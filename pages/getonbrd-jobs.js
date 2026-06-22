@@ -5,6 +5,7 @@
     const highlighter = globalThis.JobBoardHighlighter?.createHighlighter({
       rootSelector: page?.highlightRootSelector || ".main-container",
       paragraphSelector: page?.highlightTextSelector || "p, span, li, div",
+      themeMode: page?.highlightThemeMode || "auto",
     });
 
     highlighter?.start();

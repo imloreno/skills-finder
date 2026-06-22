@@ -5,6 +5,7 @@
       matches: Object.freeze(["https://www.linkedin.com/jobs/*"]),
       highlightRootSelector: "main#main",
       highlightTextSelector: "p",
+      highlightThemeMode: "auto",
       cardRootSelector: "main",
     }),
     Object.freeze({
@@ -12,6 +13,14 @@
       matches: Object.freeze(["https://www.getonbrd.com/jobs/*"]),
       highlightRootSelector: ".main-container",
       highlightTextSelector: "p, span, li, div",
+      highlightThemeMode: "auto",
+    }),
+    Object.freeze({
+      id: "indeed-jobs",
+      matches: Object.freeze(["https://www.indeed.com/*"]),
+      highlightRootSelector: "div.jobsearch-BodyContainer",
+      highlightTextSelector: "p, span, li, div",
+      highlightThemeMode: "light",
     }),
   ]);
 

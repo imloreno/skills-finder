@@ -19,11 +19,13 @@
     const mainSelector = page?.cardRootSelector || "main";
     const highlightRootSelector = page?.highlightRootSelector || "main#main";
     const highlightTextSelector = page?.highlightTextSelector || "p";
+    const highlightThemeMode = page?.highlightThemeMode || "auto";
 
     const combinedPatterns = [...filterPatterns, ...blacklist];
     const highlighter = globalThis.JobBoardHighlighter?.createHighlighter({
       rootSelector: highlightRootSelector,
       paragraphSelector: highlightTextSelector,
+      themeMode: highlightThemeMode,
     });
 
     let observedMain = null;
