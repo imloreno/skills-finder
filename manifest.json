@@ -26,6 +26,7 @@
             "card-filter-constants.js",
             "shared/highlighter-core.js",
             "pages/linkedin-jobs.js",
+            "pages/linkedin-job-items.js",
             "pages/getonbrd-jobs.js",
             "pages/indeed-jobs.js",
             "page-bootstrap.js"

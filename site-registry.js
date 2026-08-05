@@ -6,7 +6,12 @@
       highlightRootSelector: "main#workspace",
       highlightTextSelector: "[id^=JobDetails_AboutTheJob_]",
       highlightThemeMode: "auto",
-      cardRootSelector: "main",
+    }),
+    Object.freeze({
+      id: "linkedin-job-items",
+      matches: Object.freeze(["https://www.linkedin.com/jobs/*"]),
+      cardRootSelector: "main#workspace",
+      itemSelector: 'div[role="button"][componentKey^="job-card-component-ref-"]',
     }),
     Object.freeze({
       id: "getonbrd-jobs",
@@ -44,8 +49,12 @@
     return getPatternRegex(pattern).test(url);
   }
 
+  function getMatchingPages(url) {
+    return pages.filter((page) => page.matches.some((pattern) => matchesUrl(url, pattern)));
+  }
+
   function getMatchingPage(url) {
-    return pages.find((page) => page.matches.some((pattern) => matchesUrl(url, pattern))) || null;
+    return getMatchingPages(url)[0] || null;
   }
 
   globalThis.JobPageModules = globalThis.JobPageModules || {};
@@ -53,6 +62,7 @@
     pages,
     allowedPatterns: Object.freeze(pages.flatMap((page) => page.matches)),
     matchesUrl,
+    getMatchingPages,
     getMatchingPage,
   });
 })();

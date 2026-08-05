@@ -12,53 +12,58 @@
     return;
   }
 
-  let activePageId = null;
-  let activeController = null;
+  let activeControllers = new Map();
   let lastUrl = location.href;
 
-  function stopActivePage() {
-    if (activeController?.stop) {
-      activeController.stop();
-    }
+  function activateMatchingPages() {
+    const pages = siteRegistry.getMatchingPages(location.href);
 
-    activeController = null;
-    activePageId = null;
-  }
+    if (!pages.length) {
+      for (const controller of activeControllers.values()) {
+        controller.stop();
+      }
 
-  function activateMatchingPage() {
-    const page = siteRegistry.getMatchingPage(location.href);
-
-    if (!page) {
-      stopActivePage();
+      activeControllers.clear();
       return;
     }
 
-    if (page.id === activePageId) {
-      return;
+    for (const [id, controller] of activeControllers) {
+      const stillMatches = pages.some((page) => page.id === id);
+
+      if (!stillMatches) {
+        controller.stop();
+        activeControllers.delete(id);
+      }
     }
 
-    stopActivePage();
+    for (const page of pages) {
+      if (activeControllers.has(page.id)) {
+        continue;
+      }
 
-    const createPageController = pageModules[page.id];
+      const createPageController = pageModules[page.id];
 
-    if (typeof createPageController !== "function") {
-      return;
+      if (typeof createPageController !== "function") {
+        continue;
+      }
+
+      const controller = createPageController(page);
+      activeControllers.set(
+        page.id,
+        controller && typeof controller.stop === "function" ? controller : { stop() {} },
+      );
     }
-
-    const controller = createPageController(page);
-    activeController = controller && typeof controller.stop === "function" ? controller : { stop() {} };
-    activePageId = page.id;
   }
 
   function handleRouteChange() {
     const nextUrl = location.href;
 
-    if (nextUrl === lastUrl && activePageId) {
+    if (nextUrl === lastUrl && activeControllers.size) {
       return;
     }
 
     lastUrl = nextUrl;
-    activateMatchingPage();
+    activateMatchingPages();
   }
 
   function patchHistoryMethod(methodName) {
@@ -91,5 +96,5 @@
     subtree: true,
   });
 
-  activateMatchingPage();
+  activateMatchingPages();
 })();
