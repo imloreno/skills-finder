@@ -3,8 +3,8 @@
     Object.freeze({
       id: "linkedin-jobs",
       matches: Object.freeze(["https://www.linkedin.com/jobs/*"]),
-      highlightRootSelector: "main#main",
-      highlightTextSelector: "p",
+      highlightRootSelector: "main#workspace",
+      highlightTextSelector: "[id^=JobDetails_AboutTheJob_]",
       highlightThemeMode: "auto",
       cardRootSelector: "main",
     }),
