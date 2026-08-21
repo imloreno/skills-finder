@@ -3,15 +3,15 @@
     Object.freeze({
       id: "linkedin-jobs",
       matches: Object.freeze(["https://www.linkedin.com/jobs/*"]),
-      highlightRootSelector: "main#workspace",
-      highlightTextSelector: "[id^=JobDetails_AboutTheJob_]",
+      highlightRootSelector: "main#main",
+      highlightTextSelector: "article.jobs-description__container",
       highlightThemeMode: "auto",
     }),
     Object.freeze({
       id: "linkedin-job-items",
       matches: Object.freeze(["https://www.linkedin.com/jobs/*"]),
-      cardRootSelector: "main#workspace",
-      itemSelector: 'div[role="button"][componentKey^="job-card-component-ref-"]',
+      cardRootSelector: "main#main",
+      itemSelector: 'li>div>div.job-card-container',
     }),
     Object.freeze({
       id: "getonbrd-jobs",
