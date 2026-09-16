@@ -23,6 +23,10 @@
       "Next.js",
       "Front-End",
       "Tailwind",
+      "NestJS",
+      "Node.js",
+      "Nodejs",
+      "Node",
       "MySQL",
       "Postgres",
       "SQL",
@@ -108,7 +112,6 @@
       "assure",
       "Azure",
       "Kubernetes",
-      "NestJS",
       "Distributed Systems",
       "Wordpress",
       "Microsoft Azure",
@@ -151,9 +154,6 @@
 
    const ORANGE_WORD_PATTERNS = buildKeywordPatterns([
       "Principal",
-      "Node.js",
-      "Nodejs",
-      "Node",
       "exclusive",
       "excluyent",
       "React Native",
